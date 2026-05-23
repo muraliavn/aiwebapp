@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GrowthPulse - LinkedIn Accelerator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #002b5a;
+      --secondary: #00658d;
+      --accent: #48c1ff;
+      --light-bg: #f7fafc;
+      --light-bg-2: #f1f4f6;
+      --text-dark: #002b5a;
+      --text-body: #424750;
+      --text-light: #737781;
+      --border-light: rgba(195, 198, 210, 0.2);
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text-body);
+      background: linear-gradient(90deg, var(--light-bg) 0%, var(--light-bg) 100%), 
+                  linear-gradient(90deg, var(--white) 0%, var(--white) 100%);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 64px;
+    }
+
+    @media (max-width: 1024px) {
+      .container {
+        padding: 0 40px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      backdrop-filter: blur(6px);
+      background: rgba(247, 250, 252, 0.8);
+      border-bottom: 1px solid rgba(195, 198, 210, 0.3);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      z-index: 1000;
+      height: 80px;
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 64px;
+    }
+
+    @media (max-width: 768px) {
+      .navbar-inner {
+        padding: 0 24px;
+      }
+    }
+
+    .navbar-logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .navbar-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .navbar-links a {
+      color: var(--text-body);
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s;
+    }
+
+    .navbar-links a:hover {
+      color: var(--secondary);
+    }
+
+    .navbar-btn {
+      background: var(--secondary);
+      color: white;
+      padding: 10px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      transition: background 0.3s;
+    }
+
+    .navbar-btn:hover {
+      background: #005073;
+    }
+
+    @media (max-width: 768px) {
+      .navbar-links {
+        gap: 16px;
+        font-size: 14px;
+      }
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding-top: 80px;
+      padding-bottom: 80px;
+      background: white;
+      margin-top: 80px;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-image {
+      position: relative;
+      transform: rotate(2deg);
+    }
+
+    .hero-image-card {
+      background: white;
+      border: 1px solid rgba(195, 198, 210, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      padding: 1px;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+      font-weight: bold;
+      line-height: 1.2;
+      color: var(--primary);
+      margin-bottom: 16px;
+      margin-top: 16px;
+    }
+
+    .hero-text h1 .highlight {
+      color: var(--secondary);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 43, 90, 0.1);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      margin-bottom: 16px;
+    }
+
+    .hero-badge img {
+      width: 16.5px;
+      height: 15.75px;
+    }
+
+    .hero-badge span {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .hero-description {
+      font-size: 18px;
+      color: var(--text-body);
+      line-height: 1.6;
+      margin-bottom: 16px;
+      max-width: 576px;
+    }
+
+    .hero-subtext {
+      font-size: 16px;
+      color: var(--text-light);
+      font-style: italic;
+      margin-bottom: 24px;
+      max-width: 576px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-secondary {
+      padding: 18px 32px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #005073;
+    }
+
+    .btn-secondary {
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      background: transparent;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 43, 90, 0.05);
+    }
+
+    @media (max-width: 768px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-text h1 {
+        font-size: 32px;
+      }
+
+      .hero-description {
+        font-size: 16px;
+      }
+    }
+
+    /* ACHIEVEMENT SECTION */
+    .achievement {
+      padding: 80px 64px;
+      background: var(--light-bg);
+    }
+
+    .achievement-title {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .achievement-title h2 {
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .gradient-line {
+      width: 96px;
+      height: 4px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 9999px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(0, 43, 90, 0.1);
+      border-radius: 12px;
+      padding: 33px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0, 43, 90, 0.1);
+    }
+
+    .card-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .card-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 16px;
+    }
+
+    .card h3 {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 16px;
+      color: var(--text-body);
+      line-height: 1.6;
+    }
+
+    .card.highlight {
+      background: var(--primary);
+      color: white;
+      padding: 49px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card.highlight h3 {
+      color: white;
+      font-size: 36px;
+    }
+
+    .card.highlight p {
+      color: white;
+      font-style: italic;
+      opacity: 0.9;
+    }
+
+    .card.highlight .success-label {
+      color: white;
+      text-transform: uppercase;
+      font-size: 16px;
+      letter-spacing: 1.6px;
+      margin: 16px 0;
+    }
+
+    @media (max-width: 1024px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .achievement {
+        padding: 60px 24px;
+      }
+    }
+
+    /* AUDIT OFFER SECTION */
+    .audit-offer {
+      margin: 0 64px;
+      padding: 64px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .audit-offer-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .audit-left h2 {
+      color: white;
+      font-size: 32px;
+      margin-bottom: 24px;
+      line-height: 1.3;
+    }
+
+    .audit-left h2 .rupee {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .audit-label {
+      background: rgba(198, 231, 255, 0.2);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      display: inline-block;
+      margin-bottom: 24px;
+      font-size: 16px;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .audit-description {
+      color: white;
+      opacity: 0.9;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .audit-benefits {
+      background: rgba(0, 43, 90, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      padding: 25px;
+    }
+
+    .audit-benefits h4 {
+      color: var(--accent);
+      text-transform: uppercase;
+      font-size: 16px;
+      letter-spacing: 0.8px;
+      margin-bottom: 16px;
+    }
+
+    .benefit-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: white;
+      font-size: 16px;
+    }
+
+    .benefit-item img {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .audit-right {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rupee-circle {
+      width: 224px;
+      height: 224px;
+      background: rgba(0, 43, 90, 0.2);
+      border: 4px solid var(--accent);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      backdrop-filter: blur(2px);
+    }
+
+    .rupee-amount {
+      font-size: 60px;
+      font-weight: 800;
+      color: white;
+    }
+
+    .rupee-label {
+      font-size: 14px;
+      color: white;
+      opacity: 0.8;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      margin-top: 8px;
+    }
+
+    .audit-quote {
+      color: white;
+      font-style: italic;
+      text-align: center;
+      opacity: 0.9;
+      margin-bottom: 24px;
+    }
+
+    .btn-audit {
+      background: var(--accent);
+      color: #004d6c;
+      padding: 20px 40px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-audit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 25px 30px -5px rgba(0, 0, 0, 0.15);
+    }
+
+    @media (max-width: 768px) {
+      .audit-offer {
+        margin: 0 24px;
+        padding: 40px 24px;
+      }
+
+      .audit-offer-content {
+        grid-template-columns: 1fr;
+      }
+
+      .audit-left h2 {
+        font-size: 24px;
+      }
+    }
+
+    /* REVIEWS SECTION */
+    .reviews {
+      padding: 80px 64px;
+      background: var(--light-bg-2);
+    }
+
+    .reviews-title {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .reviews-title h2 {
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .reviews-title p {
+      color: var(--text-body);
+      font-size: 16px;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .review-card {
+      background: white;
+      border: 1px solid rgba(195, 198, 210, 0.2);
+      border-radius: 16px;
+      padding: 33px;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+    }
+
+    .review-stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .review-stars img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .review-text {
+      font-style: italic;
+      color: var(--primary);
+      font-size: 16px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .review-author {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding-top: 17px;
+      border-top: 1px solid rgba(195, 198, 210, 0.2);
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      background: rgba(0, 43, 90, 0.1);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .author-info h4 {
+      color: var(--primary);
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .author-info p {
+      color: var(--text-light);
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .reviews {
+        padding: 60px 24px;
+      }
+    }
+
+    /* LEAD FORM SECTION */
+    .lead-form {
+      padding: 80px 64px;
+      background: var(--light-bg);
+    }
+
+    .form-header {
+      max-width: 800px;
+      margin: 0 auto 32px;
+      text-align: center;
+    }
+
+    .form-header h2 {
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .form-header p {
+      color: var(--text-body);
+      font-size: 16px;
+    }
+
+    .form-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .form-benefits {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-right: 32px;
+    }
+
+    .benefit {
+      display: flex;
+      gap: 16px;
+    }
+
+    .benefit-icon {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+    }
+
+    .benefit-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .benefit-content h3 {
+      color: var(--primary);
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .benefit-content p {
+      color: var(--text-body);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .form-box {
+      background: white;
+      border: 1px solid rgba(195, 198, 210, 0.2);
+      border-radius: 16px;
+      padding: 33px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      color: var(--text-body);
+      font-size: 16px;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 15px 17px;
+      border: 1px solid #c3c6d2;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-body);
+      background: white;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(0, 101, 141, 0.1);
+    }
+
+    .form-group input::placeholder {
+      color: #6b7280;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      background: var(--secondary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s;
+    }
+
+    .btn-submit:hover {
+      background: #005073;
+      transform: translateY(-2px);
+    }
+
+    .btn-submit:disabled {
+      background: #999;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .form-footer {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 16px;
+      font-size: 16px;
+      color: var(--text-light);
+    }
+
+    .form-footer img {
+      width: 13.333px;
+      height: 13.333px;
+    }
+
+    .form-message {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 14px;
+      display: none;
+    }
+
+    .form-message.success {
+      background: #d4edda;
+      color: #155724;
+      display: block;
+    }
+
+    .form-message.error {
+      background: #f8d7da;
+      color: #721c24;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .form-container {
+        grid-template-columns: 1fr;
+      }
+
+      .form-benefits {
+        padding-right: 0;
+      }
+
+      .lead-form {
+        padding: 60px 24px;
+      }
+    }
+
+    /* FAQ SECTION */
+    .faq {
+      padding: 80px 256px;
+      background: white;
+    }
+
+    .faq-title {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .faq-title h2 {
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .faq-title p {
+      color: var(--text-body);
+      font-size: 16px;
+    }
+
+    .faq-items {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--light-bg-2);
+      border: 1px solid rgba(195, 198, 210, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.3s;
+    }
+
+    .faq-question:hover {
+      background: rgba(0, 43, 90, 0.05);
+    }
+
+    .faq-question h3 {
+      color: var(--primary);
+      font-size: 16px;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .faq-toggle {
+      width: 12px;
+      height: 7.4px;
+      transition: transform 0.3s;
+    }
+
+    .faq-item.active .faq-toggle {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      padding: 0 24px 24px;
+      color: var(--text-body);
+      font-size: 16px;
+      line-height: 1.6;
+      display: none;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    @media (max-width: 1024px) {
+      .faq {
+        padding: 80px 64px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .faq {
+        padding: 60px 24px;
+      }
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #292c30;
+      padding: 80px 64px 48px;
+      color: #c5c6cb;
+    }
+
+    .footer-content {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+
+    .footer-col h3 {
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+
+    .footer-col.desc p {
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 320px;
+    }
+
+    .footer-col h4 {
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: #c5c6cb;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      background: #3f4246;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .social-btn:hover {
+      background: #4a4d52;
+    }
+
+    .social-btn img {
+      width: 20px;
+      height: 16px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #3f4246;
+      padding-top: 33px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom-left {
+      color: #c5c6cb;
+      font-size: 16px;
+    }
+
+    .footer-bottom-right {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      color: #c5c6cb;
+      font-size: 16px;
+    }
+
+    .footer-bottom-right img {
+      width: 10.667px;
+      height: 13.333px;
+    }
+
+    @media (max-width: 1024px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .footer {
+        padding: 60px 24px 40px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 16px;
+      }
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeInUp 0.6s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="navbar-logo">GrowthPulse</div>
+      <div class="navbar-links">
+        <a href="#hero">Home</a>
+        <a href="#achievements">Results</a>
+        <a href="#audit">Audit</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a href="#form" class="navbar-btn">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-image">
+          <div class="hero-image-card">
+            <img src="https://www.figma.com/api/mcp/asset/f6f23ba8-0f67-43b6-820e-554d05c63a14" alt="Dashboard">
+          </div>
+        </div>
+        <div class="hero-text">
+          <div class="hero-badge">
+            <img src="https://www.figma.com/api/mcp/asset/f93dd354-c55d-4703-877f-4a79afe7452a" alt="Icon">
+            <span>Premium LinkedIn Accelerator</span>
+          </div>
+          <h1>Turn Your LinkedIn From <span class="highlight">Invisible to Influential</span></h1>
+          <p class="hero-description">We don't just "optimize profiles." We build your personal brand from scratch — with strategy, content, and consistency that actually gets you seen.</p>
+          <p class="hero-subtext">From 0 to hero on LinkedIn — without confusion, guesswork, or wasting months figuring it out alone.</p>
+          <div class="hero-buttons">
+            <a href="#form" class="btn-primary">Get Your Profile Audit</a>
+            <button class="btn-secondary" onclick="document.getElementById('audit').scrollIntoView({behavior:'smooth'})">Start Growing Today</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENT SECTION -->
+  <section class="achievement" id="achievements">
+    <div class="container">
+      <div class="achievement-title">
+        <h2>Real Growth. Real Results.</h2>
+        <div class="gradient-line"></div>
+      </div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">
+            <img src="https://www.figma.com/api/mcp/asset/ead3820f-f506-4dd2-baf7-860ae3baa363" alt="Authority">
+          </div>
+          <h3>Authority Built</h3>
+          <p>Helped 100+ professionals build authority on LinkedIn.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">
+            <img src="https://www.figma.com/api/mcp/asset/5df84fb2-6a41-480f-9a39-a74adf40ee50" alt="Leads">
+          </div>
+          <h3>Inbound Leads</h3>
+          <p>Generated consistent inbound leads through strategic content.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">
+            <img src="https://www.figma.com/api/mcp/asset/0e78a996-a365-438d-b9e0-0e7d75eb4316" alt="Brand">
+          </div>
+          <h3>Brand Creation</h3>
+          <p>Built personal brands from absolute zero to recognizable names.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">
+            <img src="https://www.figma.com/api/mcp/asset/53017c45-969f-4867-832b-38a0fdd30d98" alt="Reach">
+          </div>
+          <h3>Organic Reach</h3>
+          <p>Content that reaches thousands organically without ad spend.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">
+            <img src="https://www.figma.com/api/mcp/asset/55f86109-485a-421b-816f-5c3da6679311" alt="Conversion">
+          </div>
+          <h3>Conversion</h3>
+          <p>Profiles that convert views into real career opportunities.</p>
+        </div>
+        <div class="card highlight">
+          <div style="margin-bottom: 8px; font-weight: 700;">100+</div>
+          <div class="success-label">SUCCESS STORIES</div>
+          <p>"This isn't luck. It's a system that works."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIT OFFER SECTION -->
+  <section class="audit-offer" id="audit">
+    <div class="audit-offer-content">
+      <div class="audit-left">
+        <div class="audit-label">LIMITED TIME OFFER</div>
+        <h2>Get a Complete LinkedIn Audit for Just <span class="rupee">Rupee 1</span></h2>
+        <p class="audit-description">Not a sales call. A real breakdown of what's working, what's not, and what to fix in your profile review (headline, banner, positioning).</p>
+        <div class="audit-benefits">
+          <h4>WHAT YOU'LL GET:</h4>
+          <div class="benefit-item">
+            <img src="https://www.figma.com/api/mcp/asset/a50b2bbd-a22f-4daf-b281-52101a0de036" alt="Check">
+            <span>Full Profile visual & copy review</span>
+          </div>
+          <div class="benefit-item">
+            <img src="https://www.figma.com/api/mcp/asset/a50b2bbd-a22f-4daf-b281-52101a0de036" alt="Check">
+            <span>Content gap analysis</span>
+          </div>
+          <div class="benefit-item">
+            <img src="https://www.figma.com/api/mcp/asset/a50b2bbd-a22f-4daf-b281-52101a0de036" alt="Check">
+            <span>Personal brand direction</span>
+          </div>
+          <div class="benefit-item">
+            <img src="https://www.figma.com/api/mcp/asset/a50b2bbd-a22f-4daf-b281-52101a0de036" alt="Check">
+            <span>Clear action steps to improve</span>
+          </div>
+        </div>
+      </div>
+      <div class="audit-right">
+        <div class="rupee-circle">
+          <div class="rupee-amount">₹1</div>
+          <div class="rupee-label">PROFILE AUDIT</div>
+        </div>
+        <p class="audit-quote">"Why Rupee 1? Because once you see the value, you'll know what to do next."</p>
+        <a href="https://payments.cashfree.com/forms/getaudit" class="btn-audit" target="_blank">Book My Audit Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS SECTION -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="reviews-title">
+        <h2>Word on the Street</h2>
+        <p>See how we've helped others transform their LinkedIn presence.</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">
+            <img src="https://www.figma.com/api/mcp/asset/7988b3d3-96cd-4386-b785-4b211219a549" alt="Star">
+            <img src="https://www.figma.com/api/mcp/asset/7988b3d3-96cd-4386-b785-4b211219a549" alt="Star">
+            <img src="https://www.figma.com/api/mcp/asset/7988b3d3-96cd-4386-b785-4b211219a549" alt="Star">
+            <img src="https://www.figma.com/api/mcp/asset/7988b3d3-96cd-4386-b785-4b211219a549" alt="Star">
+            <img src="https://www.figma.com/api/mcp/asset/7988b3d3-96cd-4386-b785-4b211219a549" alt="Star">
+          </div>
+          <p class="review-text">"My profile views went from 50 a week to 1500+ in just a month. The strategy is pure gold."</p>
+          <div class="review-author">
+            <div class="author-avatar">RK</div>
+            <div class="author-info">
+              <h4>Rahul K.</h4>
+              <p>Tech Entrepreneur</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">
+            <img src="https://www.figma.com/api/mcp/asset/7988b3d3-96cd-4386-b785-4b211219a549" alt="Star">
+            <img src="https://www.figma.com/api/mcp/asset/7988b3d3-96cd-4386-b785-4b211219a549" alt="Star">
+            <img src="https://www.figma.com/api/mcp/asset/7988b3d3-96cd-4386-b785-4b211219a549" alt="Star">
+            <img src="https://www.figma.com/api/mcp/asset/7988b3d3-96cd-4386-b785-4b211219a549" alt="Star">
+            <img src="https://www.figma.com/api/mcp/asset/7988b3d3-96cd-4386-b785-4b211219a549" alt="Star">
+          </div>
+          <p class="review-text">"I finally understand how to write content that doesn't feel like 'selling' but still brings in leads."</p>
+          <div class="review-author">
+            <div class="author-avatar">SA</div>
+            <div class="author-info">
+              <h4>Sarah A.</h4>
+              <p>Marketing Director</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">
+            <img src="https://www.figma.com/api/mcp/asset/7988b3d3-96cd-4386-b785-4b211219a549" alt="Star">
+            <img src="https://www.figma.com/api/mcp/asset/7988b3d3-96cd-4386-b785-4b211219a549" alt="Star">
+            <img src="https://www.figma.com/api/mcp/asset/7988b3d3-96cd-4386-b785-4b211219a549" alt="Star">
+            <img src="https://www.figma.com/api/mcp/asset/7988b3d3-96cd-4386-b785-4b211219a549" alt="Star">
+            <img src="https://www.figma.com/api/mcp/asset/7988b3d3-96cd-4386-b785-4b211219a549" alt="Star">
+          </div>
+          <p class="review-text">"GrowthPulse didn't just fix my bio; they gave me a voice on the platform that sounds like me."</p>
+          <div class="review-author">
+            <div class="author-avatar">VJ</div>
+            <div class="author-info">
+              <h4>Vikram J.</h4>
+              <p>Strategy Consultant</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">
+            <img src="https://www.figma.com/api/mcp/asset/7988b3d3-96cd-4386-b785-4b211219a549" alt="Star">
+            <img src="https://www.figma.com/api/mcp/asset/7988b3d3-96cd-4386-b785-4b211219a549" alt="Star">
+            <img src="https://www.figma.com/api/mcp/asset/7988b3d3-96cd-4386-b785-4b211219a549" alt="Star">
+            <img src="https://www.figma.com/api/mcp/asset/7988b3d3-96cd-4386-b785-4b211219a549" alt="Star">
+            <img src="https://www.figma.com/api/mcp/asset/7988b3d3-96cd-4386-b785-4b211219a549" alt="Star">
+          </div>
+          <p class="review-text">"The ₹1 audit was eye-opening. The feedback was so specific and actionable, I signed up for the full program immediately."</p>
+          <div class="review-author">
+            <div class="author-avatar">PM</div>
+            <div class="author-info">
+              <h4>Priya M.</h4>
+              <p>Project Manager</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAD FORM SECTION -->
+  <section class="lead-form" id="form">
+    <div class="container">
+      <div class="form-header">
+        <h2>Let's Build Your LinkedIn Presence Together</h2>
+        <p>Tell us a bit about you — and we'll show you exactly how to grow.</p>
+      </div>
+      <div class="form-container">
+        <div class="form-benefits">
+          <div class="benefit">
+            <div class="benefit-icon">
+              <img src="https://www.figma.com/api/mcp/asset/8904afd8-d292-4786-ac4d-9b41e467491c" alt="Secure">
+            </div>
+            <div class="benefit-content">
+              <h3>Secure & Private</h3>
+              <p>Your data is handled with professional confidentiality.</p>
+            </div>
+          </div>
+          <div class="benefit">
+            <div class="benefit-icon">
+              <img src="https://www.figma.com/api/mcp/asset/c7192415-8d9c-4aaf-8d81-f2d92b50fbd4" alt="Fast">
+            </div>
+            <div class="benefit-content">
+              <h3>Fast Response</h3>
+              <p>Receive your initial growth brief within 24 business hours.</p>
+            </div>
+          </div>
+          <div class="benefit">
+            <div class="benefit-icon">
+              <img src="https://www.figma.com/api/mcp/asset/7d4bb619-0845-415f-a7e1-48f72bdda624" alt="Insights">
+            </div>
+            <div class="benefit-content">
+              <h3>Actionable Insights</h3>
+              <p>No fluff. Just a strategic map tailored to your professional goals.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-box">
+          <form id="leadForm">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="e.g. Alex Sterling" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="alex@company.com" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" required>
+            </div>
+            <button type="submit" class="btn-submit">Get My Growth Plan</button>
+            <div class="form-footer">
+              <img src="https://www.figma.com/api/mcp/asset/1fd5b2c0-6b3a-4070-bab0-d09a0b4c64de" alt="Shield">
+              <span>No spam. No fluff. Just actionable clarity.</span>
+            </div>
+            <div class="form-message" id="formMessage"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="faq" id="faq">
+    <div class="container" style="max-width: 768px;">
+      <div class="faq-title">
+        <h2>Common Questions</h2>
+        <p>Everything you need to know about our process and results.</p>
+      </div>
+      <div class="faq-items">
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>How long does it take to see results?</h3>
+            <img class="faq-toggle" src="https://www.figma.com/api/mcp/asset/6958ef49-e0f0-4836-87e6-a139d93af28d" alt="Toggle">
+          </div>
+          <div class="faq-answer">Most clients see meaningful engagement growth within 2-4 weeks of implementing our strategy. However, significant profile transformations typically take 6-8 weeks.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>Do I need to spend hours on LinkedIn every day?</h3>
+            <img class="faq-toggle" src="https://www.figma.com/api/mcp/asset/6958ef49-e0f0-4836-87e6-a139d93af28d" alt="Toggle">
+          </div>
+          <div class="faq-answer">No. Our strategy is designed for busy professionals. With proper planning, you can maintain an active presence with just 15-30 minutes per day.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>What if I don't have anything to post about?</h3>
+            <img class="faq-toggle" src="https://www.figma.com/api/mcp/asset/6958ef49-e0f0-4836-87e6-a139d93af28d" alt="Toggle">
+          </div>
+          <div class="faq-answer">That's exactly what we help with. We guide you to find your unique insights and transform your daily experiences into engaging LinkedIn content that resonates with your network.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>Is the ₹1 audit really just ₹1?</h3>
+            <img class="faq-toggle" src="https://www.figma.com/api/mcp/asset/6958ef49-e0f0-4836-87e6-a139d93af28d" alt="Toggle">
+          </div>
+          <div class="faq-answer">Yes, absolutely. We charge ₹1 to remove any barriers to entry. We want you to experience the depth of our analysis before considering a larger engagement.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>Will you write my posts for me?</h3>
+            <img class="faq-toggle" src="https://www.figma.com/api/mcp/asset/6958ef49-e0f0-4836-87e6-a139d93af28d" alt="Toggle">
+          </div>
+          <div class="faq-answer">Our program teaches you to write posts that sound authentically like you. We provide frameworks, examples, and feedback, but your voice remains yours.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>Can this help me find a new job or just get leads?</h3>
+            <img class="faq-toggle" src="https://www.figma.com/api/mcp/asset/6958ef49-e0f0-4836-87e6-a139d93af28d" alt="Toggle">
+          </div>
+          <div class="faq-answer">Both. Whether you're looking for a new role or building your business, our strategy positions you as an authority. Many clients receive unsolicited job offers and partnership opportunities.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-grid">
+        <div class="footer-col desc">
+          <h3>GrowthPulse</h3>
+          <p>Building personal brands that stand out — not blend in. The professional accelerator for high-impact leaders.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="#hero">Home</a>
+            <a href="#achievements">Services</a>
+            <a href="#audit">Book Audit</a>
+            <a href="#form">Contact</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <div class="footer-socials">
+            <div class="social-btn">
+              <img src="https://www.figma.com/api/mcp/asset/0402f521-4cb3-4fe8-b9c6-ee31dc02b88a" alt="Twitter">
+            </div>
+            <div class="social-btn">
+              <img src="https://www.figma.com/api/mcp/asset/2aff5fd6-fb9d-48e5-8212-3abeaae822bb" alt="LinkedIn">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">© 2026 GrowthPulse LinkedIn Accelerator. All rights reserved.</div>
+        <div class="footer-bottom-right">
+          <img src="https://www.figma.com/api/mcp/asset/0d415212-26c2-4791-b063-52319279589c" alt="Lightning">
+          <span>Crafted for High Performance</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // FORM HANDLING
+    const SCRIPT_URL = 'https://script.googleapis.com/macros/s/AKfycbzkNOL7YRWTr51raM3P8blNRGE9-KmkeKaDGFG7QzM5yVxgvodiHKBUo0bv4YQZl6GS/exec';
+    const form = document.getElementById('leadForm');
+    const formMessage = document.getElementById('formMessage');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      if (!name || !email || !phone) {
+        showError('Please fill in all fields.');
+        return;
+      }
+
+      // Build URL with query parameters
+      const params = new URLSearchParams({ name, email, phone });
+      const url = SCRIPT_URL + '?' + params.toString();
+
+      // Send GET request with no-cors mode
+      fetch(url, {
+        method: 'GET',
+        mode: 'no-cors'
+      })
+      .then(() => {
+        // Success - response is opaque, so we can't check it
+        showSuccess();
+      })
+      .catch(() => {
+        // Error handler
+        showError('Failed to submit form. Please try again.');
+      });
+    });
+
+    function showSuccess() {
+      formMessage.textContent = '✓ Form submitted successfully! We\'ll reach out within 24 hours.';
+      formMessage.className = 'form-message success';
+      form.reset();
+      setTimeout(() => {
+        formMessage.className = 'form-message';
+      }, 5000);
+    }
+
+    function showError(message) {
+      formMessage.textContent = '✗ ' + message;
+      formMessage.className = 'form-message error';
+      setTimeout(() => {
+        formMessage.className = 'form-message';
+      }, 5000);
+    }
+
+    // FAQ ACCORDION
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      item.querySelector('.faq-question').addEventListener('click', function() {
+        item.classList.toggle('active');
+      });
+    });
+
+    // SMOOTH SCROLL
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href !== '#') {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
